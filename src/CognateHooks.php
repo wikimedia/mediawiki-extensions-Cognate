@@ -2,7 +2,9 @@
 
 namespace Cognate;
 
+use Cognate\HookHandler\CognatePageHookHandler;
 use Cognate\HookHandler\CognateParseHookHandler;
+use MediaWiki\Config\Config;
 use MediaWiki\Content\Content;
 use MediaWiki\Content\Hook\ContentAlterParserOutputHook;
 use MediaWiki\Deferred\DeferrableUpdate;
@@ -31,6 +33,13 @@ class CognateHooks implements
 	ArticleUndeleteHook
 {
 
+	public function __construct(
+		private readonly Config $config,
+		private readonly CognatePageHookHandler $pageHookHandler,
+		private readonly CognateRepo $repo,
+	) {
+	}
+
 	/**
 	 * @param WikiPage $wikiPage
 	 * @param UserIdentity $userIdentity
@@ -47,7 +56,7 @@ class CognateHooks implements
 		$revisionRecord,
 		$editResult
 	) {
-		CognateServices::getPageHookHandler()->onPageContentSaveComplete(
+		$this->pageHookHandler->onPageContentSaveComplete(
 			$wikiPage->getTitle(),
 			$revisionRecord
 		);
@@ -63,8 +72,7 @@ class CognateHooks implements
 		$content,
 		&$updates
 	) {
-		CognateServices::getPageHookHandler()
-			->onWikiPageDeletionUpdates( $page->getTitle(), $updates );
+		$this->pageHookHandler->onWikiPageDeletionUpdates( $page->getTitle(), $updates );
 	}
 
 	/**
@@ -81,7 +89,7 @@ class CognateHooks implements
 		$oldPageId,
 		$restoredPages
 	) {
-		CognateServices::getPageHookHandler()->onArticleUndelete( $title );
+		$this->pageHookHandler->onArticleUndelete( $title );
 	}
 
 	/**
@@ -102,7 +110,7 @@ class CognateHooks implements
 		$reason,
 		$nullRevisionRecord
 	) {
-		CognateServices::getPageHookHandler()->onTitleMoveComplete( $title, $newTitle );
+		$this->pageHookHandler->onTitleMoveComplete( $title, $newTitle );
 	}
 
 	/**
@@ -121,7 +129,11 @@ class CognateHooks implements
 			return;
 		}
 
-		$handler = CognateParseHookHandler::newFromGlobalState();
+		$handler = new CognateParseHookHandler(
+			$this->repo,
+			$this->config->get( 'CognateNamespaces' ),
+			$this->config->get( 'DBname' )
+		);
 		$handler->doContentAlterParserOutput( $title, $parserOutput );
 	}
 }

@@ -46,7 +46,12 @@
 	},
 	"HookHandlers": {
 		"main": {
-			"class": "Cognate\\CognateHooks"
+			"class": "Cognate\\CognateHooks",
+			"services": [
+				"MainConfig",
+				"CognatePageHookHandler",
+				"CognateRepo"
+			]
 		},
 		"schema": {
 			"class": "Cognate\\CognateSchemaHooks"

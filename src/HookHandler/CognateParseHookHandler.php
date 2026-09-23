@@ -3,8 +3,6 @@
 namespace Cognate\HookHandler;
 
 use Cognate\CognateRepo;
-use Cognate\CognateServices;
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\ParserOutput;
 use MediaWiki\Parser\ParserOutputLinkTypes;
 use MediaWiki\Title\Title;
@@ -29,16 +27,6 @@ class CognateParseHookHandler {
 	 * @var string
 	 */
 	private $dbName;
-
-	public static function newFromGlobalState(): self {
-		$config = MediaWikiServices::getInstance()->getMainConfig();
-
-		return new CognateParseHookHandler(
-			CognateServices::getRepo(),
-			$config->get( 'CognateNamespaces' ),
-			$config->get( 'DBname' )
-		);
-	}
 
 	/**
 	 * @param CognateRepo $repo
