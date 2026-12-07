@@ -14,45 +14,22 @@ use MediaWiki\Title\Title;
 class CognateParseHookHandler {
 
 	/**
-	 * @var CognateRepo
-	 */
-	private $repo;
-
-	/**
-	 * @var int[]
-	 */
-	private $namespaces;
-
-	/**
-	 * @var string
-	 */
-	private $dbName;
-
-	/**
 	 * @param CognateRepo $repo
 	 * @param int[] $namespaces
 	 * @param string $dbName
 	 */
 	public function __construct(
-		CognateRepo $repo,
-		array $namespaces,
-		$dbName
+		private readonly CognateRepo $repo,
+		private readonly array $namespaces,
+		private readonly string $dbName,
 	) {
-		$this->repo = $repo;
-		$this->namespaces = $namespaces;
-		$this->dbName = $dbName;
 	}
 
 	/**
 	 * Hook runs after internal parsing
 	 * @see https://www.mediawiki.org/wiki/Manual:Hooks/ContentAlterParserOutput
-	 *
-	 * @param Title $title
-	 * @param ParserOutput $parserOutput
-	 *
-	 * @return bool
 	 */
-	public function doContentAlterParserOutput( Title $title, ParserOutput $parserOutput ) {
+	public function doContentAlterParserOutput( Title $title, ParserOutput $parserOutput ): bool {
 		if ( !in_array( $title->getNamespace(), $this->namespaces ) ) {
 			return true;
 		}
