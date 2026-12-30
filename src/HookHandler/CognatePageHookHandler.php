@@ -5,9 +5,9 @@ namespace Cognate\HookHandler;
 use Cognate\CognateRepo;
 use MediaWiki\Deferred\DeferrableUpdate;
 use MediaWiki\Deferred\MWCallableUpdate;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Revision\RevisionLookup;
 use MediaWiki\Revision\RevisionRecord;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 
 /**

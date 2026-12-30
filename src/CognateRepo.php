@@ -2,7 +2,7 @@
 
 namespace Cognate;
 
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleFormatter;
 use Psr\Log\LoggerInterface;
 use Wikimedia\Rdbms\DBReadOnlyError;

@@ -9,9 +9,9 @@ use Cognate\CognateStore;
 use Cognate\HookHandler\CognatePageHookHandler;
 use MediaWiki\Content\Content;
 use MediaWiki\Deferred\DeferrableUpdate;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Revision\RevisionLookup;
 use MediaWiki\Revision\RevisionRecord;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 use PHPUnit\Framework\MockObject\MockObject;
 

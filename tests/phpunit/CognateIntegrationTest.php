@@ -5,7 +5,7 @@ namespace Cognate\Tests;
 use Cognate\CognateRepo;
 use Cognate\CognateStore;
 use MediaWiki\Deferred\DeferredUpdates;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleValue;
 use MediaWikiIntegrationTestCase;
